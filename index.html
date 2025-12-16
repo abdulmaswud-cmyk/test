@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Mood Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="title">
+      <header class="header">
+        <h1 id="title">Daily Mood Tracker</h1>
+        <p class="subtitle">Pick how you feel today. We’ll remember it on this device.</p>
+      </header>
+
+      <section class="card" aria-label="Mood picker">
+        <div class="button-row" role="group" aria-label="Choose today’s mood">
+          <button class="mood-btn" data-mood="happy" type="button">
+            <span class="mood-emoji" aria-hidden="true">😊</span>
+            <span class="mood-label">Happy</span>
+          </button>
+          <button class="mood-btn" data-mood="neutral" type="button">
+            <span class="mood-emoji" aria-hidden="true">😐</span>
+            <span class="mood-label">Neutral</span>
+          </button>
+          <button class="mood-btn" data-mood="sad" type="button">
+            <span class="mood-emoji" aria-hidden="true">😔</span>
+            <span class="mood-label">Sad</span>
+          </button>
+        </div>
+
+        <div class="status" aria-live="polite" aria-atomic="true">
+          <p id="confirmation" class="confirmation" hidden></p>
+          <p class="hint" id="todayLine"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Mood history">
+        <div class="history-header">
+          <h2 class="history-title">Mood history</h2>
+          <button id="clearHistory" class="link-btn" type="button">Clear</button>
+        </div>
+        <ol id="historyList" class="history-list"></ol>
+        <p id="emptyState" class="empty" hidden>No moods recorded yet. Pick one above.</p>
+      </section>
+
+      <footer class="footer">
+        <small>Stored locally in your browser (localStorage).</small>
+      </footer>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
